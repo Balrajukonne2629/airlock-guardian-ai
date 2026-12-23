@@ -6,7 +6,7 @@ Live demo: https://airlock-guardian-ai.lovable.app/
 
 LogAirlock is an AI SOC triage prototype. AI triage agents read text an attacker controls: user-agents, URLs, usernames, email bodies. Hidden instructions in that text can hijack the agent. LogAirlock scans every untrusted field before the agent sees it, and measures how well that works.
 
-Built for Mitigata CyberForge (AI & Cybersecurity).
+Built for Mitigata CyberForge (AI & Cybersecurity) as a project to be shortlisted for the in-person hackathon finale.
 
 ## Project relationship
 
