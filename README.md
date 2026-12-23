@@ -6,14 +6,18 @@ Live demo: https://airlock-guardian-ai.lovable.app/
 
 LogAirlock is an AI SOC triage prototype. AI triage agents read text an attacker controls: user-agents, URLs, usernames, email bodies. Hidden instructions in that text can hijack the agent. LogAirlock scans every untrusted field before the agent sees it, and measures how well that works.
 
-Built for Mitigata CyberForge (AI &amp; Cybersecurity).
+Built for Mitigata CyberForge (AI & Cybersecurity).
+
+## Project relationship
+
+LogAirlock and [CyberForge_Hackathon](https://github.com/Balrajukonne2629/CyberForge_Hackathon) are separate projects associated with Mitigata CyberForge. This repository focuses on prompt-injection-aware SOC alert triage; CyberForge_Hackathon addresses multi-tenant e-commerce analytics for Problem #1, Fast Multi-Tenant Data Aggregation. The LogAirlock README and code do not describe an integration between the two systems.
 
 ## How it works
 
 1. **Layer 1, rules.** Pattern checks for override phrases, fake system tags, base64 blobs, invisible characters, tool-call imitation and multilingual overrides.
 2. **Layer 2, AI classifier.** Labels each field clean, suspicious or injection, with a reason.
 3. **Quarantine.** Injected text becomes `[QUARANTINED]`. The rest goes to the agent inside `<quoted_evidence>` tags as data only.
-4. **Triage.** The agent returns severity, an attack chain with MITRE ATT&amp;CK tags, a manager summary and a response playbook. A human approves. Nothing executes.
+4. **Triage.** The agent returns severity, an attack chain with MITRE ATT&CK tags, a manager summary and a response playbook. A human approves. Nothing executes.
 5. **Fail closed.** If the AI classifier is unavailable, text is marked Unverified and counted separately. It is never treated as clean.
 
 The risk figure is an illustrative estimate: `Exposure ₹ = Asset Value × Likelihood × Stage Factor`. Compliance tags (CERT-In, DPDP Act, ISO 27001) are "may apply" mappings.
